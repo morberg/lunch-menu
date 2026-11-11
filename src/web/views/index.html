@@ -120,6 +120,29 @@
             text-decoration: none;
         }
 
+        .order-btn {
+            display: inline-flex;
+            align-items: center;
+            background: #588157;
+            color: #fff;
+            border: 1px solid #588157;
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            line-height: 1.2;
+            cursor: pointer;
+            margin-left: auto;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .order-btn:hover {
+            background: #344e41;
+            border-color: #344e41;
+            color: #fff;
+        }
+
         .menu-table {
             width: 100%;
             border-collapse: collapse;
@@ -161,7 +184,8 @@
             color: #fff;
         }
 
-        .restaurant.collapsed .restaurant-content {
+        .restaurant.collapsed .restaurant-content,
+        .restaurant.collapsed .order-btn {
             display: none;
         }
 
@@ -343,6 +367,7 @@
                 title.appendChild(restaurantLink);
 
                 titleWrap.append(toggle, title);
+
                 if (hasUniformPrice && uniformPrice !== null) {
                     const price = document.createElement('span');
                     price.className = 'price';
@@ -351,6 +376,15 @@
                 }
 
                 header.appendChild(titleWrap);
+
+                if (r.orderUrl) {
+                    const orderBtn = document.createElement('a');
+                    orderBtn.href = r.orderUrl;
+                    orderBtn.className = 'order-btn';
+                    orderBtn.textContent = 'Beställ';
+                    header.appendChild(orderBtn);
+                }
+
                 return header;
             }
             function applyToggleHandlers(scope) {

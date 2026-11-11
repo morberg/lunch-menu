@@ -12,12 +12,12 @@ describe('getMenus', () => {
 
     test('preserves restaurant order and menu metadata', async () => {
         const restaurants = [
-            restaurant('first', jest.fn().mockResolvedValue(mondayMenu)),
+            restaurant('first', jest.fn().mockResolvedValue(mondayMenu), 'https://example.com/first/order'),
             restaurant('second', jest.fn().mockResolvedValue([]))
         ] as const;
 
         await expect(getMenus(restaurants)).resolves.toEqual([
-            { key: 'first', name: 'First', url: 'https://example.com/first', menu: mondayMenu },
+            { key: 'first', name: 'First', url: 'https://example.com/first', orderUrl: 'https://example.com/first/order', menu: mondayMenu },
             { key: 'second', name: 'Second', url: 'https://example.com/second', menu: [] }
         ]);
     });
@@ -40,12 +40,14 @@ describe('getMenus', () => {
 
 function restaurant<Key extends string>(
     key: Key,
-    scrape: RestaurantDefinition<Key>['scrape']
+    scrape: RestaurantDefinition<Key>['scrape'],
+    orderUrl?: string
 ): RestaurantDefinition<Key> {
     return {
         key,
         name: key[0].toUpperCase() + key.slice(1),
         url: `https://example.com/${key}`,
+        ...(orderUrl ? { orderUrl } : {}),
         scrape
     };
 }

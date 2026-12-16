@@ -4,7 +4,9 @@ import { extractLeadingDay, forEachDay, SwedishDay } from '../utils/days';
 import { normalizeWhitespace, scrapeHtmlMenu, splitNormalizedLines } from '../utils/scraper';
 
 const WEEKLY_LABELS = ['Veckans vegetariska', 'Månadens alternativ'] as const;
-const KANTIN_LUNCH_PRICE = 145;
+const KANTIN_DAILY_LUNCH_PRICE = 149;
+const KANTIN_WEEKLY_VEGETARIAN_PRICE = 149;
+const KANTIN_MONTHLY_ALTERNATIVE_PRICE = 159;
 
 const parseKantinLines = (lines: string[]): MenuItem[] => {
     const menuItems: MenuItem[] = [];
@@ -17,10 +19,12 @@ const parseKantinLines = (lines: string[]): MenuItem[] => {
         if (description && currentWeeklyLabel) {
             menuItems.push(...forEachDay({
                 name: `${currentWeeklyLabel}: ${description}`,
-                price: KANTIN_LUNCH_PRICE
+                price: currentWeeklyLabel === 'Månadens alternativ'
+                    ? KANTIN_MONTHLY_ALTERNATIVE_PRICE
+                    : KANTIN_WEEKLY_VEGETARIAN_PRICE
             }));
         } else if (description && currentDay) {
-            menuItems.push({ name: description, price: KANTIN_LUNCH_PRICE, day: currentDay });
+            menuItems.push({ name: description, price: KANTIN_DAILY_LUNCH_PRICE, day: currentDay });
         }
         descriptionParts = [];
     };

@@ -8,7 +8,7 @@ describe('Kantin parser robustness', () => {
         '<div><b>Måndag 28/9</b></div><p>Kyckling</p><div><span>med ris</span></div>'
     ])('preserves dish text across inline formatting and block variants: %s', (markup) => {
         expect(parseKantinMenuFromHtml(`<div><h1>Meny</h1>${markup}</div>`)).toEqual([
-            { name: 'Kyckling med ris', day: 'Måndag', price: 145 }
+            { name: 'Kyckling med ris', day: 'Måndag', price: 149 }
         ]);
     });
 
@@ -19,7 +19,7 @@ describe('Kantin parser robustness', () => {
         `;
 
         expect(parseKantinMenuFromHtml(html)).toEqual([
-            { name: 'Fisk', day: 'Tisdag', price: 145 }
+            { name: 'Fisk', day: 'Tisdag', price: 149 }
         ]);
     });
 
@@ -44,12 +44,24 @@ describe('Kantin parser robustness', () => {
 
         expect(result).toHaveLength(15);
         expect(result.filter((item) => !item.name.includes(':'))).toEqual([
-            { name: 'Kyckling', day: 'Måndag', price: 145 },
-            { name: 'Pulled pork', day: 'Tisdag', price: 145 },
-            { name: 'Ankbröst', day: 'Onsdag', price: 145 },
-            { name: 'Råbiffstorsdag Oxtartar', day: 'Torsdag', price: 145 },
-            { name: 'Picanha', day: 'Fredag', price: 145 }
+            { name: 'Kyckling', day: 'Måndag', price: 149 },
+            { name: 'Pulled pork', day: 'Tisdag', price: 149 },
+            { name: 'Ankbröst', day: 'Onsdag', price: 149 },
+            { name: 'Råbiffstorsdag Oxtartar', day: 'Torsdag', price: 149 },
+            { name: 'Picanha', day: 'Fredag', price: 149 }
         ]);
+        expect(result.filter((item) => item.name === 'Veckans vegetariska: Quinoa'))
+            .toEqual(SWEDISH_DAYS.map((day) => ({
+                name: 'Veckans vegetariska: Quinoa',
+                day,
+                price: 149
+            })));
+        expect(result.filter((item) => item.name === 'Månadens alternativ: Sandwich'))
+            .toEqual(SWEDISH_DAYS.map((day) => ({
+                name: 'Månadens alternativ: Sandwich',
+                day,
+                price: 159
+            })));
     });
 
     test('parses lowercase weekday labels and normalizes to canonical day names', () => {
@@ -75,38 +87,38 @@ describe('Kantin parser robustness', () => {
             expect(result).toContainEqual({
                 name: 'Veckans vegetariska: Halloumi med tillbehor',
                 day,
-                price: 145
+                price: 149
             });
         }
 
         expect(result).toContainEqual({
             name: 'Kyckling med ris',
             day: 'Måndag',
-            price: 145
+            price: 149
         });
 
         expect(result).toContainEqual({
             name: 'Fisk med potatis',
             day: 'Tisdag',
-            price: 145
+            price: 149
         });
 
         expect(result).toContainEqual({
             name: 'Pasta med tomatsas',
             day: 'Onsdag',
-            price: 145
+            price: 149
         });
 
         expect(result).toContainEqual({
             name: 'Tacos med salsa',
             day: 'Torsdag',
-            price: 145
+            price: 149
         });
 
         expect(result).toContainEqual({
             name: 'Burgare med pommes',
             day: 'Fredag',
-            price: 145
+            price: 149
         });
 
         expect(result).toHaveLength(10);
@@ -130,7 +142,7 @@ describe('Kantin parser robustness', () => {
             {
                 name: 'Kyckling med ris',
                 day: 'Måndag',
-                price: 145
+                price: 149
             }
         ]);
     });
@@ -153,7 +165,7 @@ describe('Kantin parser robustness', () => {
             {
                 name: 'Ribbestek, red dragonsauce, strimald kål, japansk majjo, broccoli, ris',
                 day: 'Tisdag',
-                price: 145
+                price: 149
             }
         ]);
     });
@@ -176,7 +188,7 @@ describe('Kantin parser robustness', () => {
             {
                 name: 'Spidersteak - sås romesco',
                 day: 'Måndag',
-                price: 145
+                price: 149
             }
         ]);
     });

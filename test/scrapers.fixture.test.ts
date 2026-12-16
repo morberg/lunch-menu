@@ -15,6 +15,7 @@ import { SWEDISH_DAYS } from '../src/utils/days';
 
 const fixturesDir = path.join(__dirname, 'fixtures');
 const expectedDir = path.join(__dirname, 'expected');
+const foodHallOrderMenu = JSON.parse(fs.readFileSync(path.join(fixturesDir, 'foodhall-order.json'), 'utf8'));
 
 type FixtureCase = readonly [string, string, string, (fixtureUrl?: string) => Promise<MenuItem[]>];
 
@@ -29,7 +30,12 @@ const fixtureCases: readonly FixtureCase[] = [
         'eatery.json',
         (fixtureUrl?: string) => scrapeEatery(fixtureUrl, new Date('2026-09-22T12:00:00Z'))
     ],
-    ['Food Hall', 'foodhall.html', 'foodhall.json', scrapeFoodHallMenu],
+    [
+        'Food Hall',
+        'foodhall.html',
+        'foodhall.json',
+        (fixtureUrl?: string) => scrapeFoodHallMenu(fixtureUrl, foodHallOrderMenu)
+    ],
     ['Grenden', 'grenden.html', 'grenden.json', scrapeGrendenMenu],
     ['Root', 'root.html', 'root.json', scrapeRootMenu],
     ['Linnea & Basilika', 'linneabasilika.html', 'linneabasilika.json', scrapeLinneaBasilikaMenu],

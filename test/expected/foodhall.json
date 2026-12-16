@@ -1,107 +1,127 @@
 [
   {
-    "name": "Poke bowl",
-    "price": 120,
+    "name": "Poke bowl, Choose you topping- Chicken, Salmon, Tofu",
+    "price": 136,
     "day": "Måndag"
   },
   {
-    "name": "Poke bowl",
-    "price": 120,
+    "name": "Poke bowl, Choose you topping- Chicken, Salmon, Tofu",
+    "price": 136,
     "day": "Tisdag"
   },
   {
-    "name": "Poke bowl",
-    "price": 120,
+    "name": "Poke bowl, Choose you topping- Chicken, Salmon, Tofu",
+    "price": 136,
     "day": "Onsdag"
   },
   {
-    "name": "Poke bowl",
-    "price": 120,
+    "name": "Poke bowl, Choose you topping- Chicken, Salmon, Tofu",
+    "price": 136,
     "day": "Torsdag"
   },
   {
-    "name": "Poke bowl",
-    "price": 120,
+    "name": "Poke bowl, Choose you topping- Chicken, Salmon, Tofu",
+    "price": 136,
     "day": "Fredag"
   },
   {
-    "name": "Stir fried pork, with ginger and garlic, bamboo shoots, green beans, coriander, rice",
+    "name": "\"Spagetti pad kee mao\" Stir fried spagetti with chicken, baby corn, broccli, garlic, chili and thai basil",
     "price": 105,
     "day": "Måndag"
   },
   {
-    "name": "Vietnamese fresh spring rolls, with vegetables, soy mince, rice and spicy dipp sauce",
+    "name": "Vegan thai pumpkin stew with tofu, holy basil, spring onion and steamed jasmin rice",
     "price": 105,
     "day": "Måndag"
   },
   {
-    "name": "\"Dan Dan noodles\" Egg noodles with soy mince, pak choy, spices, cashew nuts",
-    "price": 105,
+    "name": "Beef \"Yakiniku\" Marinated beef, steamed rice, cabbage salad, edamame beans, Yakiniku sauce, spring onions",
+    "price": 125,
     "day": "Måndag"
   },
   {
-    "name": "\"Dan Dan noodles\" Egg noodles, with chicken mince, pak choy, spices, cashew nuts",
-    "price": 105,
+    "name": "Mushroom \"Yakiniku\" Marinated king oyster mushrooms, steamed rice, cabbage salad, edamame beans, Yakiniku sauce, spring onions",
+    "price": 115,
     "day": "Måndag"
   },
   {
-    "name": "Thai stir fried rice noodles, with fish sauce, lime, chili, chicken and vegetables",
+    "name": "\"Moo Wan\" Thai sweet pork, mixed vegetables, steamed jasmine rice",
     "price": 105,
     "day": "Tisdag"
   },
   {
-    "name": "Vietnamese fresh spring rolls, with vegetables, soy mince, rice and spicy dipping sauce",
+    "name": "Vegan thai pumpkin stew with tofu, holy basil, spring onion and steamed jasmin rice",
     "price": 105,
     "day": "Tisdag"
   },
   {
-    "name": "\"Dan Dan noodles\" Egg noodles, with chicken mince, pak choy, spices, cashew nuts",
-    "price": 105,
+    "name": "Beef \"Yakiniku\" Marinated beef, steamed rice, cabbage salad, edamame beans, Yakiniku sauce, spring onions",
+    "price": 125,
     "day": "Tisdag"
   },
   {
-    "name": "\"Dan Dan noodles\" Egg noodles with soy mince, pak choy, spices, cashew nuts",
-    "price": 105,
+    "name": "Mushroom \"Yakiniku\" Marinated king oyster mushrooms, steamed rice, cabbage salad, edamame beans, Yakiniku sauce, spring onions",
+    "price": 115,
     "day": "Tisdag"
+  },
+  {
+    "name": "\"Gai Yang\" Thai roasted chicken, spicy chili sauce, lime, coriander, jasmine rice,",
+    "price": 105,
+    "day": "Onsdag"
+  },
+  {
+    "name": "Vegan thai pumpkin stew with tofu, holy basil, spring onion and steamed jasmin rice",
+    "price": 105,
+    "day": "Onsdag"
+  },
+  {
+    "name": "Beef \"Yakiniku\" Marinated beef, steamed rice, cabbage salad, edamame beans, Yakiniku sauce, spring onions",
+    "price": 125,
+    "day": "Onsdag"
+  },
+  {
+    "name": "Mushroom \"Yakiniku\" Marinated king oyster mushrooms, steamed rice, cabbage salad, edamame beans, Yakiniku sauce, spring onions",
+    "price": 115,
+    "day": "Onsdag"
   },
   {
     "name": "Spicy Thai fried rice with beef mince, fried egg, scallions, cashew, and lime",
     "price": 105,
-    "day": "Onsdag"
+    "day": "Torsdag"
   },
   {
-    "name": "Vietnamese fresh spring rolls, with vegetables, soy mince, rice and spicy dipp sauce",
-    "price": 105,
-    "day": "Onsdag"
-  },
-  {
-    "name": "\"Dan Dan noodles\" Egg noodles, with chicken mince, pak choy, spices, cashew nuts",
-    "price": 105,
-    "day": "Onsdag"
-  },
-  {
-    "name": "\"Dan Dan noodles\" Egg noodles with soy mince, pak choy, spices, cashew nuts",
-    "price": 105,
-    "day": "Onsdag"
-  },
-  {
-    "name": "Chicken, green curry- and coconut sauce, pineapple, green beans, bamboo shoots, thai basil, rice",
+    "name": "Vegan thai pumpkin stew with tofu, holy basil, spring onion and steamed jasmin rice",
     "price": 105,
     "day": "Torsdag"
   },
   {
-    "name": "Vietnamese fresh spring rolls, with vegetables, soy mince, rice and spicy dipp sauce",
-    "price": 105,
+    "name": "Beef \"Yakiniku\" Marinated beef, steamed rice, cabbage salad, edamame beans, Yakiniku sauce, spring onions",
+    "price": 125,
     "day": "Torsdag"
   },
   {
-    "name": "\"Dan Dan noodles\" Egg noodles, with chicken mince, pak choy, spices, cashew nuts",
-    "price": 105,
+    "name": "Mushroom \"Yakiniku\" Marinated king oyster mushrooms, steamed rice, cabbage salad, edamame beans, Yakiniku sauce, spring onions",
+    "price": 115,
     "day": "Torsdag"
   },
   {
-    "name": "\"Dan Dan noodles\" Egg noodles with soy mince, pak choy, spices, cashew nuts",
+    "name": "”Pad Prik King” Thai stir fried chicken, red curry, mixed vegetables, fried rice",
     "price": 105,
-    "day": "Torsdag"
+    "day": "Fredag"
+  },
+  {
+    "name": "Vegan thai pumpkin stew with tofu, holy basil, spring onion and steamed jasmin rice",
+    "price": 105,
+    "day": "Fredag"
+  },
+  {
+    "name": "Beef \"Yakiniku\" Marinated beef, steamed rice, cabbage salad, edamame beans, Yakiniku sauce, spring onions",
+    "price": 125,
+    "day": "Fredag"
+  },
+  {
+    "name": "Mushroom \"Yakiniku\" Marinated king oyster mushrooms, steamed rice, cabbage salad, edamame beans, Yakiniku sauce, spring onions",
+    "price": 115,
+    "day": "Fredag"
   }
 ]

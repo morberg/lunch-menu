@@ -1,0 +1,219 @@
+{
+  "id": "b42d41e6-400a-4e5f-9dbe-9098f6059c94",
+  "name": "Standardmeny",
+  "isMandatory": true,
+  "menuTreeItems": [
+    {
+      "name": "Lunch",
+      "items": [
+        {
+          "productId": "3c952e2b-2210-4f7e-8c16-7bb54498ce93",
+          "productSurrogateId": "da24b08a-0751-455a-bfed-69682b6187bc",
+          "productName": "Bao Street",
+          "productDescription": "Beef \"Yakiniku\" Marinated beef\nsteamed rice, cabbage salad, edamame beans, Yakiniku sauce, spring onions\n Soya • Sesame • Beef",
+          "mainVariantPrice": {
+            "unitPrice": 125,
+            "unitPriceCurrency": "SEK",
+            "additionalPrice": 0,
+            "additionalPriceCurrency": "SEK",
+            "pricePresetId": null,
+            "pricePresetName": null,
+            "showPricePresetLabel": false
+          },
+          "orderFormat": 3,
+          "combineProducts": false,
+          "combineAutomatically": false,
+          "hasVariants": false,
+          "hasIngredients": false,
+          "hasAddOnGroups": false,
+          "productStockCounts": [
+            {
+              "stockProductId": "db363b0f-a7cf-4d32-9bcd-49c0c7535268",
+              "count": 19,
+              "reorderCount": 0,
+              "variantId": "b926af95-24b5-420b-89d4-fab4855cc042",
+              "variantType": 0,
+              "productSurrogateId": "da24b08a-0751-455a-bfed-69682b6187bc"
+            }
+          ],
+          "productTags": [],
+          "productGroupTags": [],
+          "subProducts": [],
+          "europeanArticleNumber": "",
+          "id": "aee4f148-e248-4be9-8799-cc24ccc14201",
+          "menuTreeItemType": 1,
+          "menuTreeBranchId": "b7aadfad-3fcc-4006-a843-84080eb8d87c",
+          "backgroundColor": null,
+          "sortOrder": 3
+        },
+        {
+          "productId": "3253fa40-c76c-4078-941f-3bc732519d6f",
+          "productSurrogateId": "e07bb19a-014f-4df9-9f2b-38440291dc85",
+          "productName": "Bao Street Veg",
+          "productDescription": "Mushroom \"Yakiniku\" Marinated king oyster mushrooms\nsteamed rice, cabbage salad, edamame beans, Yakiniku sauce, spring onions\n Soya • Sesame",
+          "mainVariantPrice": {
+            "unitPrice": 115,
+            "unitPriceCurrency": "SEK",
+            "additionalPrice": 0,
+            "additionalPriceCurrency": "SEK",
+            "pricePresetId": null,
+            "pricePresetName": null,
+            "showPricePresetLabel": false
+          },
+          "orderFormat": 3,
+          "combineProducts": false,
+          "combineAutomatically": false,
+          "hasVariants": false,
+          "hasIngredients": false,
+          "hasAddOnGroups": false,
+          "productStockCounts": [
+            {
+              "stockProductId": "32357254-5fa8-4b6b-a63d-f49d395b1aa6",
+              "count": 0,
+              "reorderCount": 0,
+              "variantId": "ef787c55-65d0-46d7-b6a9-2c50550a4a15",
+              "variantType": 0,
+              "productSurrogateId": "e07bb19a-014f-4df9-9f2b-38440291dc85"
+            }
+          ],
+          "productTags": [],
+          "productGroupTags": [],
+          "subProducts": [],
+          "europeanArticleNumber": "",
+          "id": "74cb4d50-737d-4868-8872-4f9750cfb147",
+          "menuTreeItemType": 1,
+          "menuTreeBranchId": "b7aadfad-3fcc-4006-a843-84080eb8d87c",
+          "backgroundColor": null,
+          "sortOrder": 4
+        },
+        {
+          "productId": "1bbb6218-ba5e-4744-a47b-a88262a1318d",
+          "productSurrogateId": "a224ca57-a1ba-474b-84ef-703574bf4419",
+          "productName": "Bao Thai",
+          "productDescription": "Spicy Thai fried rice with beef mince\nfried egg, scallions, cashew, and lime\n Eggs • Fish • Soya • Nuts • Sesame • Beef",
+          "mainVariantPrice": {
+            "unitPrice": 105,
+            "unitPriceCurrency": "SEK",
+            "additionalPrice": 0,
+            "additionalPriceCurrency": "SEK",
+            "pricePresetId": null,
+            "pricePresetName": null,
+            "showPricePresetLabel": false
+          },
+          "orderFormat": 3,
+          "combineProducts": false,
+          "combineAutomatically": false,
+          "hasVariants": false,
+          "hasIngredients": false,
+          "hasAddOnGroups": false,
+          "productStockCounts": [
+            {
+              "stockProductId": "94068464-8269-42e0-92c1-70960f4309d4",
+              "count": 37,
+              "reorderCount": 0,
+              "variantId": "d18ec328-8183-4ef3-8994-ebeefdadf125",
+              "variantType": 0,
+              "productSurrogateId": "a224ca57-a1ba-474b-84ef-703574bf4419"
+            }
+          ],
+          "productTags": [],
+          "productGroupTags": [],
+          "subProducts": [],
+          "europeanArticleNumber": "",
+          "id": "b19be260-3330-47f6-81ce-414837f51986",
+          "menuTreeItemType": 1,
+          "menuTreeBranchId": "b7aadfad-3fcc-4006-a843-84080eb8d87c",
+          "backgroundColor": null,
+          "sortOrder": 1
+        },
+        {
+          "productId": "6f1955ec-4686-45ff-a374-4445446d60af",
+          "productSurrogateId": "4e99bd29-0b68-4afa-a9ca-4d11fa78daac",
+          "productName": "Bao Thai Green",
+          "productDescription": "Vegan thai pumpkin stew with tofu\nholy basil, spring onion and steamed jasmin rice\n Soya",
+          "mainVariantPrice": {
+            "unitPrice": 105,
+            "unitPriceCurrency": "SEK",
+            "additionalPrice": 0,
+            "additionalPriceCurrency": "SEK",
+            "pricePresetId": null,
+            "pricePresetName": null,
+            "showPricePresetLabel": false
+          },
+          "orderFormat": 3,
+          "combineProducts": false,
+          "combineAutomatically": false,
+          "hasVariants": false,
+          "hasIngredients": false,
+          "hasAddOnGroups": false,
+          "productStockCounts": [
+            {
+              "stockProductId": "5b9b391c-8884-4090-a51e-58a1dbccfb33",
+              "count": 24,
+              "reorderCount": 0,
+              "variantId": "8de7390c-f2af-49d7-b6a9-2c50550a4a15",
+              "variantType": 0,
+              "productSurrogateId": "4e99bd29-0b68-4afa-a9ca-4d11fa78daac"
+            }
+          ],
+          "productTags": [],
+          "productGroupTags": [],
+          "subProducts": [],
+          "europeanArticleNumber": "",
+          "id": "4f8dff8e-0b7f-460f-a272-634dd7aa37ca",
+          "menuTreeItemType": 1,
+          "menuTreeBranchId": "b7aadfad-3fcc-4006-a843-84080eb8d87c",
+          "backgroundColor": null,
+          "sortOrder": 2
+        },
+        {
+          "productId": "8c36bd89-e22a-4db7-8637-3687dec36f6a",
+          "productSurrogateId": "22b61e75-c83d-4444-bac5-5a6a3c2e700a",
+          "productName": "Poke Bowl",
+          "productDescription": "Poke bowl\nChoose your topping- Chicken, Salmon, Tofu",
+          "mainVariantPrice": {
+            "unitPrice": 136,
+            "unitPriceCurrency": "SEK",
+            "additionalPrice": 0,
+            "additionalPriceCurrency": "SEK",
+            "pricePresetId": null,
+            "pricePresetName": null,
+            "showPricePresetLabel": false
+          },
+          "orderFormat": 3,
+          "combineProducts": false,
+          "combineAutomatically": false,
+          "hasVariants": false,
+          "hasIngredients": false,
+          "hasAddOnGroups": false,
+          "productStockCounts": [
+            {
+              "stockProductId": "55cfd5f5-bdb1-40c3-b611-46b087be8d2f",
+              "count": 6,
+              "reorderCount": 0,
+              "variantId": "74144cf4-6546-43b6-88a0-01d853613017",
+              "variantType": 0,
+              "productSurrogateId": "22b61e75-c83d-4444-bac5-5a6a3c2e700a"
+            }
+          ],
+          "productTags": [],
+          "productGroupTags": [],
+          "subProducts": [],
+          "europeanArticleNumber": "",
+          "id": "5a6b1c3d-49e4-4ced-b384-088954ca4616",
+          "menuTreeItemType": 1,
+          "menuTreeBranchId": "b7aadfad-3fcc-4006-a843-84080eb8d87c",
+          "backgroundColor": null,
+          "sortOrder": 5
+        }
+      ],
+      "contentType": 2,
+      "id": "b7aadfad-3fcc-4006-a843-84080eb8d87c",
+      "menuTreeItemType": 0,
+      "menuTreeBranchId": null,
+      "backgroundColor": "#ECB82A",
+      "sortOrder": 1
+    }
+  ],
+  "timestamp": 1797431112049
+}

@@ -23,12 +23,32 @@ describe('Kantin parser robustness', () => {
         ]);
     });
 
+    test('keeps dishes in category and source order even when labels repeat', () => {
+        const html = `
+            <div><h1>Meny</h1>
+                <p>Månadens alternativ: Sandwich</p>
+                <p>Måndag: Fisk</p>
+                <p>Veckans vegetariska: Quinoa</p>
+                <p>Måndag: Kyckling</p>
+                <p>Veckans vegetariska: Halloumi</p>
+            </div>
+        `;
+
+        expect(parseKantinMenuFromHtml(html).filter((item) => item.day === 'Måndag')).toEqual([
+            { name: 'Fisk', day: 'Måndag', price: 149 },
+            { name: 'Kyckling', day: 'Måndag', price: 149 },
+            { name: 'Veckans vegetariska: Quinoa', day: 'Måndag', price: 149 },
+            { name: 'Veckans vegetariska: Halloumi', day: 'Måndag', price: 149 },
+            { name: 'Månadens alternativ: Sandwich', day: 'Måndag', price: 159 }
+        ]);
+    });
+
     test('parses pasted div markup with weekday labels separate from dishes', () => {
         const html = `
             <div>
                 <h1>Meny 28/9 - 2/10</h1>
-                <p><strong>Veckans vegetariska:<br /></strong>Quinoa</p>
                 <p><strong>Månadens alternativ:<br /></strong>Sandwich</p>
+                <p><strong>Veckans vegetariska:<br /></strong>Quinoa</p>
                 <div><b><span>Måndag</span><span><br /></span></b><span>Kyckling<br /><br /></span><b>Tisdag<br /></b></div>
                 <div><span>Pulled pork<br /></span></div>
                 <div>&nbsp;</div>
@@ -43,6 +63,19 @@ describe('Kantin parser robustness', () => {
         const result = parseKantinMenuFromHtml(html);
 
         expect(result).toHaveLength(15);
+        expect(result.slice(0, 5).map((item) => item.name)).toEqual([
+            'Kyckling',
+            'Pulled pork',
+            'Ankbröst',
+            'Råbiffstorsdag Oxtartar',
+            'Picanha'
+        ]);
+        expect(result.slice(5, 10).map((item) => item.name)).toEqual(
+            Array(5).fill('Veckans vegetariska: Quinoa')
+        );
+        expect(result.slice(10).map((item) => item.name)).toEqual(
+            Array(5).fill('Månadens alternativ: Sandwich')
+        );
         expect(result.filter((item) => !item.name.includes(':'))).toEqual([
             { name: 'Kyckling', day: 'Måndag', price: 149 },
             { name: 'Pulled pork', day: 'Tisdag', price: 149 },

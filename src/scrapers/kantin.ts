@@ -8,59 +8,50 @@ const KANTIN_DAILY_LUNCH_PRICE = 149;
 const KANTIN_WEEKLY_VEGETARIAN_PRICE = 149;
 const KANTIN_MONTHLY_ALTERNATIVE_PRICE = 159;
 
+type Heading =
+    | { day: SwedishDay; text: string }
+    | { label: typeof WEEKLY_LABELS[number]; text: string };
+
+const parseHeading = (line: string): Heading | null => {
+    const label = WEEKLY_LABELS.find((value) => line.toLowerCase().startsWith(value.toLowerCase()));
+    if (label) {
+        return { label, text: line.slice(label.length).replace(/^\s*[-–—:]\s*/, '').trim() };
+    }
+    return extractLeadingDay(line);
+};
+
 const parseKantinLines = (lines: string[]): MenuItem[] => {
     const menuItems: MenuItem[] = [];
-    let currentDay: SwedishDay | undefined;
-    let currentWeeklyLabel: typeof WEEKLY_LABELS[number] | undefined;
-    let descriptionParts: string[] = [];
 
-    const flushItem = (): void => {
-        const description = normalizeWhitespace(descriptionParts.join(' '));
-        if (description && currentWeeklyLabel) {
-            menuItems.push(...forEachDay({
-                name: `${currentWeeklyLabel}: ${description}`,
-                price: currentWeeklyLabel === 'Månadens alternativ'
-                    ? KANTIN_MONTHLY_ALTERNATIVE_PRICE
-                    : KANTIN_WEEKLY_VEGETARIAN_PRICE
-            }));
-        } else if (description && currentDay) {
-            menuItems.push({ name: description, price: KANTIN_DAILY_LUNCH_PRICE, day: currentDay });
-        }
-        descriptionParts = [];
-    };
-
-    for (const line of lines) {
-        const weeklyLabel = WEEKLY_LABELS.find((label) =>
-            line.toLowerCase().startsWith(label.toLowerCase())
-        );
-        if (weeklyLabel) {
-            flushItem();
-            currentDay = undefined;
-            currentWeeklyLabel = weeklyLabel;
-            const description = line
-                .slice(weeklyLabel.length)
-                .replace(/^\s*[-–—:]\s*/, '')
-                .trim();
-            if (description) {
-                descriptionParts.push(description);
+    for (const category of ['daily', ...WEEKLY_LABELS] as const) {
+        for (let i = 0; i < lines.length;) {
+            const heading = parseHeading(lines[i++]);
+            if (!heading) {
+                continue;
             }
-            continue;
-        }
 
-        const leadingDay = extractLeadingDay(line);
-        if (leadingDay) {
-            flushItem();
-            currentWeeklyLabel = undefined;
-            currentDay = leadingDay.day;
-            if (leadingDay.text) {
-                descriptionParts.push(leadingDay.text);
+            const descriptionParts = [heading.text];
+            while (i < lines.length && !parseHeading(lines[i])) {
+                descriptionParts.push(lines[i++]);
             }
-        } else if (currentDay || currentWeeklyLabel) {
-            descriptionParts.push(line);
+
+            const description = normalizeWhitespace(descriptionParts.join(' '));
+            if (!description) {
+                continue;
+            }
+
+            if ('day' in heading && category === 'daily') {
+                menuItems.push({ name: description, price: KANTIN_DAILY_LUNCH_PRICE, day: heading.day });
+            } else if ('label' in heading && category === heading.label) {
+                menuItems.push(...forEachDay({
+                    name: `${heading.label}: ${description}`,
+                    price: heading.label === 'Månadens alternativ'
+                        ? KANTIN_MONTHLY_ALTERNATIVE_PRICE
+                        : KANTIN_WEEKLY_VEGETARIAN_PRICE
+                }));
+            }
         }
     }
-
-    flushItem();
     return menuItems;
 };
 
